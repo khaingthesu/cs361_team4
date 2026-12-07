@@ -8,3 +8,13 @@ else
 {b2 = false;}
 }
 
+void main(){
+boolean b1;
+boolean b2;
+int z = 0;
+b1 = true;
+if (b1 == true && z == 6)
+{ b2 = true;}
+else
+{z = z + 1}
+}
