@@ -43,22 +43,27 @@ public class ConcreteSyntax {
 
 	// Implementation of the Recursive Descent Parser
 
-	public Program program() {
-		// Program --> main '{' Declarations Statements '}'
-		Program program = new Program();
-		match("main");
-		match("{");
-		program.decpart = declarations();
-		program.body = statements();
-		match("}");
-		return program;
-	}
+    public Program program() {
+
+        // Program --> void main '(' ')' '{' Declarations Statements '}'
+        String[] header = {"void", "main", "(", ")", "{"};
+        Program p = new Program();
+        for (int i = 0; i < header.length; i++)
+            // bypass " void main() { "
+            match(header[i]);
+    
+        p.decpart = declarations();
+        p.body = statements();
+        match("}");
+    
+        return p;
+    }
 
 	private Declarations declarations() {
 		// Declarations --> { Declaration }*
 		Declarations ds = new Declarations();
 		while (token.getValue().equals("int")
-				|| token.getValue().equals("bool")) {
+				|| token.getValue().equals("boolean")) {
 			declaration(ds);
 		}
 		return ds;
@@ -72,13 +77,13 @@ public class ConcreteSyntax {
 	}
 
 	private Type type() {
-		// Type --> int | bool
+		// Type --> int | boolean
 		String typeName = token.getValue();
-		if (typeName.equals("int") || typeName.equals("bool")) {
+		if (typeName.equals("int") || typeName.equals("boolean")) {
 			token = input.nextToken();
 			return new Type(typeName);
 		} else {
-			throw new RuntimeException(SyntaxError("int | bool"));
+			throw new RuntimeException(SyntaxError("int | boolean"));
 		}
 	}
 
@@ -139,7 +144,7 @@ public class ConcreteSyntax {
 	}
 
 	private Assignment assignment() {
-		// Assignment --> Identifier := Expression ;
+		// Assignment --> Identifier = Expression ;
 		Assignment assignment = new Assignment();
 		if (token.getType().equals("Identifier")) {
 			assignment.target = new Variable();

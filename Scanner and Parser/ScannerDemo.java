@@ -6,7 +6,7 @@
 public class ScannerDemo {
 
 	public static void main(String args[]) {
-		String file1 = args.length > 0 ? args[0] : "prog1.jay";
+		String file1 = args.length > 0 ? args[0] : "prog2.jay";
 		int counter = 1;
 		TokenStream ts = new TokenStream(file1);
 		System.out.println(file1);
